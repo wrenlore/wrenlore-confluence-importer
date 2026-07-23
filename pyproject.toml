@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Migrate Confluence Server/Data Center 8.5.1 XML exports to Markdown bundles and WrenLore"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { text = "AGPL-3.0-only" }
 authors = [{ name = "WrenLore migration tooling" }]
 keywords = [
   "atlassian",
@@ -27,6 +27,7 @@ classifiers = [
   "Environment :: Console",
   "Intended Audience :: Developers",
   "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: GNU Affero General Public License v3",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.10",
