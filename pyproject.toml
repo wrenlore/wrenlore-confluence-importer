@@ -5,12 +5,44 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "confluence-wrenlore-importer"
 version = "0.1.0"
-description = "Standalone Confluence 8.5.1 XML export to WrenLore bundle importer"
+description = "Migrate Confluence Server/Data Center 8.5.1 XML exports to Markdown bundles and WrenLore"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "WrenLore migration tooling" }]
+keywords = [
+  "atlassian",
+  "confluence",
+  "confluence-data-center",
+  "confluence-export",
+  "confluence-migration",
+  "confluence-server",
+  "knowledge-base",
+  "markdown",
+  "migration-tool",
+  "wrenlore",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Documentation",
+  "Topic :: System :: Archiving",
+  "Topic :: Text Processing :: Markup",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/wrenlore/wrenlore-confluence-importer"
+Documentation = "https://github.com/wrenlore/wrenlore-confluence-importer#readme"
+Repository = "https://github.com/wrenlore/wrenlore-confluence-importer"
+Issues = "https://github.com/wrenlore/wrenlore-confluence-importer/issues"
 
 [project.scripts]
 confluence-wrenlore-import = "confluence_wrenlore_importer.cli:main"

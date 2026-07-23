@@ -1,8 +1,28 @@
-# Standalone Confluence 8.5.1 → WrenLore importer
+# Confluence Server/Data Center to WrenLore importer
 
-This tool reads an on-prem Confluence 8.5.1 XML export ZIP, builds a reviewable
-plan, converts current pages to Markdown, extracts current attachments, rewrites
-resolvable internal links, and emits a portable WrenLore-oriented bundle.
+A standalone, open-source Confluence migration tool for converting an Atlassian
+Confluence Server or Data Center 8.5.1 XML export into portable Markdown and
+JSON, or importing it into [WrenLore](https://github.com/wrenlore/wrenlore).
+It preserves page hierarchy, attachments, internal links, labels, provenance,
+and readable Confluence macro content.
+
+Use it to:
+
+- migrate an on-premises Confluence knowledge base to WrenLore;
+- convert a Confluence XML backup/export ZIP to Markdown and a JSON manifest;
+- inventory pages, attachments, macros, and unresolved links before migration;
+- create a deterministic, reviewable import bundle without contacting a server;
+- import through WrenLore's authenticated HTTP API when explicitly requested.
+
+The migration pipeline is:
+
+```text
+Confluence 8.5.1 XML export
+    → safe archive validation
+    → pages, hierarchy, attachments, links, and macros
+    → Markdown + JSON import bundle
+    → optional WrenLore import
+```
 
 It is standalone:
 
@@ -12,8 +32,8 @@ It is standalone:
 - Direct writes require an explicit `--import` command against an already
   reviewed bundle.
 
-The parser was built and verified against the locally provided Confluence 8.5.1
-site export. That private export is not part of the tool or synthetic fixture.
+The parser was built and verified against a real Confluence 8.5.1 site export.
+That private export is not part of the tool or synthetic fixture.
 
 ## Requirements and setup
 
@@ -319,9 +339,9 @@ diff -ru ./out/run-a ./out/run-b
   Confluence editor JSON.
 - Direct import has unit coverage for API sequencing/payloads, target-link
   rewriting, mapping state, and duplicate refusal. It was also smoke-tested
-  successfully against a disposable local WrenLore instance with all 332 page
-  nodes and 459 attachments read back through the API. A separate disposable
-  rehearsal is still recommended before using it on an important target.
+  successfully against a disposable WrenLore instance, including page and
+  attachment read-back through the API. A separate disposable rehearsal is
+  still recommended before using it on an important target.
 
 ## Troubleshooting
 
