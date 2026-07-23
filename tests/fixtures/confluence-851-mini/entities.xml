@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hibernate-generic datetime="2026-01-01">
+  <object class="Space" package="com.atlassian.confluence.spaces">
+    <id name="id">1</id>
+    <property name="name"><![CDATA[Documentation]]></property>
+    <property name="key"><![CDATA[DOC]]></property>
+    <property name="spaceType"><![CDATA[global]]></property>
+    <property name="spaceStatus"><![CDATA[CURRENT]]></property>
+    <property name="homePage" class="Page"><id name="id">100</id></property>
+  </object>
+  <object class="Page" package="com.atlassian.confluence.pages">
+    <id name="id">100</id>
+    <property name="title"><![CDATA[Home]]></property>
+    <property name="version">2</property>
+    <property name="contentStatus"><![CDATA[current]]></property>
+    <property name="creationDate">2024-01-01 10:00:00.000</property>
+    <property name="lastModificationDate">2024-01-02 10:00:00.000</property>
+    <property name="creator" class="ConfluenceUserImpl"><id name="key">user-one</id></property>
+    <property name="lastModifier" class="ConfluenceUserImpl"><id name="key">user-two</id></property>
+    <property name="space" class="Space"><id name="id">1</id></property>
+  </object>
+  <object class="Page" package="com.atlassian.confluence.pages">
+    <id name="id">101</id>
+    <property name="title"><![CDATA[Child Page]]></property>
+    <property name="version">1</property>
+    <property name="position">1</property>
+    <property name="contentStatus"><![CDATA[current]]></property>
+    <property name="space" class="Space"><id name="id">1</id></property>
+    <property name="parent" class="Page"><id name="id">100</id></property>
+  </object>
+  <object class="Page" package="com.atlassian.confluence.pages">
+    <id name="id">102</id>
+    <property name="title"><![CDATA[Reference]]></property>
+    <property name="version">1</property>
+    <property name="position">2</property>
+    <property name="contentStatus"><![CDATA[current]]></property>
+    <property name="space" class="Space"><id name="id">1</id></property>
+    <property name="parent" class="Page"><id name="id">100</id></property>
+  </object>
+  <object class="Page" package="com.atlassian.confluence.pages">
+    <id name="id">90</id>
+    <property name="title"><![CDATA[Home]]></property>
+    <property name="version">1</property>
+    <property name="contentStatus"><![CDATA[current]]></property>
+    <property name="originalVersion" class="Page"><id name="id">100</id></property>
+  </object>
+  <object class="Page" package="com.atlassian.confluence.pages">
+    <id name="id">103</id>
+    <property name="version">1</property>
+    <property name="contentStatus"><![CDATA[draft]]></property>
+  </object>
+  <object class="Page" package="com.atlassian.confluence.pages">
+    <id name="id">104</id>
+    <property name="title"><![CDATA[Deleted]]></property>
+    <property name="version">1</property>
+    <property name="contentStatus"><![CDATA[deleted]]></property>
+    <property name="space" class="Space"><id name="id">1</id></property>
+  </object>
+  <object class="BodyContent" package="com.atlassian.confluence.core">
+    <id name="id">300</id>
+    <property name="body"><![CDATA[
+      <p>Welcome <strong>reader</strong>.</p>
+      <p><ac:link><ri:page ri:content-title="Child Page"/><ac:plain-text-link-body><![CDATA[Open child]]]]><![CDATA[></ac:plain-text-link-body></ac:link></p>
+      <table><tr><th>Name</th><th>Value</th></tr><tr><td>A</td><td>1</td></tr></table>
+    ]]></property>
+    <property name="bodyType">2</property>
+    <property name="content" class="ContentEntityObject"><id name="id">100</id></property>
+  </object>
+  <object class="BodyContent" package="com.atlassian.confluence.core">
+    <id name="id">301</id>
+    <property name="body"><![CDATA[
+      <h2>Example</h2>
+      <ul><li>One</li><li>Two</li></ul>
+      <ac:structured-macro ac:name="code"><ac:parameter ac:name="language">python</ac:parameter><ac:plain-text-body><![CDATA[print("safe")]]]]><![CDATA[></ac:plain-text-body></ac:structured-macro>
+      <ac:image ac:alt="diagram"><ri:attachment ri:filename="diagram one.png"/></ac:image>
+      <ac:structured-macro ac:name="tip"><ac:rich-text-body><p>Useful note.</p></ac:rich-text-body></ac:structured-macro>
+    ]]></property>
+    <property name="bodyType">2</property>
+    <property name="content" class="ContentEntityObject"><id name="id">101</id></property>
+  </object>
+  <object class="BodyContent" package="com.atlassian.confluence.core">
+    <id name="id">302</id>
+    <property name="body"><![CDATA[
+      <p><a href="/pages/viewpage.action?pageId=101">Child via ID</a></p>
+      <ac:structured-macro ac:name="third-party-widget"><ac:rich-text-body><p>Visible fallback.</p></ac:rich-text-body></ac:structured-macro>
+      <ac:link><ri:attachment ri:filename="missing.pdf"/></ac:link>
+      <script>alert("never execute")</script>
+      <p>&lt;img src=x onerror=alert(1)&gt;</p>
+    ]]></property>
+    <property name="bodyType">2</property>
+    <property name="content" class="ContentEntityObject"><id name="id">102</id></property>
+  </object>
+  <object class="Attachment" package="com.atlassian.confluence.pages">
+    <id name="id">200</id>
+    <property name="title"><![CDATA[diagram one.png]]></property>
+    <property name="version">2</property>
+    <property name="contentStatus"><![CDATA[current]]></property>
+    <property name="containerContent" class="ContentEntityObject"><id name="id">101</id></property>
+    <property name="space" class="Space"><id name="id">1</id></property>
+  </object>
+  <object class="Attachment" package="com.atlassian.confluence.pages">
+    <id name="id">201</id>
+    <property name="title"><![CDATA[missing.pdf]]></property>
+    <property name="version">1</property>
+    <property name="contentStatus"><![CDATA[current]]></property>
+    <property name="containerContent" class="ContentEntityObject"><id name="id">102</id></property>
+    <property name="space" class="Space"><id name="id">1</id></property>
+  </object>
+  <object class="Attachment" package="com.atlassian.confluence.pages">
+    <id name="id">190</id>
+    <property name="title"><![CDATA[diagram one.png]]></property>
+    <property name="version">1</property>
+    <property name="contentStatus"><![CDATA[current]]></property>
+    <property name="originalVersion" class="Attachment"><id name="id">200</id></property>
+    <property name="containerContent" class="ContentEntityObject"><id name="id">101</id></property>
+  </object>
+  <object class="Label" package="com.atlassian.confluence.labels">
+    <id name="id">400</id>
+    <property name="name"><![CDATA[guide]]></property>
+  </object>
+  <object class="Labelling" package="com.atlassian.confluence.labels">
+    <id name="id">401</id>
+    <property name="label" class="Label"><id name="id">400</id></property>
+    <property name="content" class="ContentEntityObject"><id name="id">101</id></property>
+  </object>
+</hibernate-generic>

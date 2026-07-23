@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=59.6", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "confluence-wrenlore-importer"
+version = "0.1.0"
+description = "Standalone Confluence 8.5.1 XML export to WrenLore bundle importer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "WrenLore migration tooling" }]
+dependencies = []
+
+[project.scripts]
+confluence-wrenlore-import = "confluence_wrenlore_importer.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

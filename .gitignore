@@ -1,0 +1,16 @@
+/.venv/
+/build/
+/dist/
+*.egg-info/
+/.env
+/.env.*
+/token-*
+/*.pem
+/*.crt
+/*.key
+/*.zip
+/*_Confluence_Backup-*.xml/
+/local-input/
+/out/
+/tests/fixtures/*.zip
+**/__pycache__/
