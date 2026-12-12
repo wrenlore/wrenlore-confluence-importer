@@ -51,8 +51,10 @@ class StorageParser(HTMLParser):
         self.stack[-1].children.append(data)
 
     def unknown_decl(self, data: str) -> None:
-        if data.startswith("CDATA[") and data.endswith("]"):
-            self.stack[-1].children.append(data[6:-1])
+        # HTMLParser passes the CDATA[ prefix but removes the entire ]]> delimiter.
+        # A final bracket can be part of the code, e.g. values[0].
+        if data.startswith("CDATA["):
+            self.handle_data(data.removeprefix("CDATA["))
 
     def handle_comment(self, data: str) -> None:
         return

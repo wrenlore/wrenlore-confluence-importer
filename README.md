@@ -70,7 +70,7 @@ PYTHONPATH=src python3 -m confluence_wrenlore_importer \
   --bundle-out out/mini --import-run example
 ```
 
-Expect one space, three pages, one attachment, four warnings, one unresolved link and five skipped items. Open `out/mini/pages/doc/home-100.md` and follow the relative link to the child page. Compare the output with `tests/fixtures/confluence-851-mini/entities.xml`. The sample code block loses its body during conversion. Check code blocks manually even if there is no corresponding warning.
+Expect one space, three pages, one attachment, four warnings, one unresolved link and five skipped items. Open `out/mini/pages/doc/home-100.md` and follow the relative link to the child page. Compare the output with `tests/fixtures/confluence-851-mini/entities.xml`. The link should read `Open child`, and the child page should contain `print("safe")` inside a Python code block. If an earlier conversion left code blocks empty, regenerate the bundle from the original ZIP in a fresh directory and compare it before importing.
 
 Read `out/mini/warnings.json` for the missing attachment, unresolved reference, removed script and unsupported macro. A successful conversion alone does not establish that the space is ready to migrate.
 
