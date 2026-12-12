@@ -1,4 +1,4 @@
-# Confluence Server/Data Center to WrenLore importer
+# Convert Confluence XML to Markdown or import into WrenLore
 
 A standalone, open-source Confluence migration tool for converting an Atlassian
 Confluence Server or Data Center 8.5.1 XML export into portable Markdown and
@@ -41,7 +41,8 @@ That private export is not part of the tool or synthetic fixture.
 - No third-party runtime dependencies
 
 ```bash
-cd confluence-wrenlore-importer
+git clone https://github.com/wrenlore/wrenlore-confluence-importer.git
+cd wrenlore-confluence-importer
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
@@ -56,6 +57,24 @@ PYTHONPATH=src python -m confluence_wrenlore_importer --help
 
 Put private local exports under `./local-input/` if convenient. Both
 `local-input/` and `out/` are ignored.
+
+## Try a sample export offline
+
+From the repository root with Python 3.10 or newer, run the following in a POSIX shell. This builds a synthetic ZIP from the test fixture, then converts it locally. You do not need a Confluence account, a WrenLore server or an API token.
+
+```bash
+mkdir -p out
+PYTHONPATH=src python3 -c 'from pathlib import Path; from tests.test_importer import build_fixture_zip; build_fixture_zip(Path("out/mini.zip"))'
+PYTHONPATH=src python3 -m confluence_wrenlore_importer \
+  --export out/mini.zip --target-workspace Test --target-space Imported \
+  --bundle-out out/mini --import-run example
+```
+
+Expect one space, three pages, one attachment, four warnings, one unresolved link and five skipped items. Open `out/mini/pages/doc/home-100.md` and follow the relative link to the child page. Compare the output with `tests/fixtures/confluence-851-mini/entities.xml`. The sample code block loses its body during conversion. Check code blocks manually even if there is no corresponding warning.
+
+Read `out/mini/warnings.json` for the missing attachment, unresolved reference, removed script and unsupported macro. A successful conversion alone does not establish that the space is ready to migrate.
+
+[Compare WrenLore with Confluence](https://wrenlore.com/confluence-alternative/) if you are choosing a destination. The Markdown bundle is usable independently.
 
 ## Supported input
 
