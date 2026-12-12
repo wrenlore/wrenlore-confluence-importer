@@ -13,6 +13,7 @@ from confluence_wrenlore_importer.bundle import (
     validate_bundle,
     write_bundle,
 )
+from confluence_wrenlore_importer.converter import StorageParser
 from confluence_wrenlore_importer.errors import InputError
 from confluence_wrenlore_importer.wrenlore import (
     _unwrap_response,
@@ -37,6 +38,12 @@ def build_fixture_zip(destination: Path) -> Path:
 
 
 class ImporterEndToEndTests(unittest.TestCase):
+    def test_cdata_keeps_literal_text_and_final_brackets(self) -> None:
+        parser = StorageParser()
+        parser.feed("<![CDATA[if x < 3 and y > 0:]]><![CDATA[ values[0]]]>")
+        parser.close()
+        self.assertEqual(parser.root.children, ["if x < 3 and y > 0:", " values[0]"])
+
     def test_plan_bundle_conversion_and_determinism(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -56,7 +63,8 @@ class ImporterEndToEndTests(unittest.TestCase):
             self.assertEqual(order, ["100", "101", "102"])
             self.assertEqual(plan["unsupportedMacros"], {"third-party-widget": 1})
             self.assertGreaterEqual(plan["summary"]["unresolvedLinkCount"], 1)
-            self.assertIn("child-page-101.md", conversion.markdown_by_page["100"])
+            self.assertIn("[Open child](child-page-101.md)", conversion.markdown_by_page["100"])
+            self.assertIn('```python\nprint("safe")\n```', conversion.markdown_by_page["101"])
             self.assertIn(
                 "../../attachments/101/200/diagram%20one.png",
                 conversion.markdown_by_page["101"],
